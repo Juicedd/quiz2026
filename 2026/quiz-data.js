@@ -1,5 +1,6 @@
 // Alle inhoud van de quiz. Uitleg per veld staat in README.md.
-// Dit zijn nu TESTVRAGEN. Vervang ze door de echte vragen uit docs/quiz.md.
+// Gegenereerd uit docs/quiz.md. Rondes 2, 3 en 4 staan daar nog niet ingevuld:
+// die hebben hier nog TESTVRAGEN.
 window.QUIZ = {
   title: 'Oudjaarsquiz 2026',
   teams: 5, // aantal lege teamvelden bij de start
@@ -21,15 +22,12 @@ window.QUIZ = {
       intro: 'Schrijf je antwoord op',
       questions: [
         {
-          question: 'TESTVRAAG 1 (meerkeuze): welke optie is goed?',
-          options: ['Optie een', 'Optie twee', 'Optie drie', 'Optie vier'],
-          answer: 'Optie twee',
-          image: 'media/test-text.jpg',
+          question: 'Wat is het Van Dale Woord van het Jaar?',
+          options: ['faaah', 'koeltekaart', 'sloopmelk', 'hittekracht'],
+          answer: 'koeltekaart',
         },
-        {
-          question: 'TESTVRAAG 2 (open): hoe heet dit testantwoord?',
-          answer: 'Testantwoord',
-        },
+        // Reserve: haal de // weg om deze vraag mee te spelen.
+        // { question: 'Welk land won het Songfestival?', answer: 'Bulgarije' },
       ],
     },
     {
@@ -76,8 +74,16 @@ window.QUIZ = {
       name: 'AI-liedjes',
       intro: 'Welk nummer is dit? Titel en artiest, 1 punt per stuk.',
       questions: [
-        { audio: 'media/test-audio-1.mp3', answer: 'Testliedje Een', artist: 'De Testband' },
-        { audio: 'media/test-audio-2.mp3', answer: 'Testliedje Twee', artist: 'De Proefzangers' },
+        // Demovraag
+        { audio: 'media/liedjes/bohemian-rhapsody.mp3', answer: 'Bohemian Rhapsody', artist: 'Queen' },
+        { audio: 'media/liedjes/i-just-might.mp3', answer: 'I just might', artist: 'Bruno Mars' },
+        { audio: 'media/liedjes/man-i-need.mp3', answer: 'Man I need', artist: 'Olivia Dean' },
+        { audio: 'media/liedjes/where-is-my-husband.mp3', answer: 'WHERE IS MY HUSBAND!', artist: 'Raye' },
+        { audio: 'media/liedjes/lush-life.mp3', answer: 'Lush Life', artist: 'Zara Larsson' },
+        { audio: 'media/liedjes/fate-of-ophelia.mp3', answer: 'The Fate of Ophelia', artist: 'Taylor Swift' },
+        { audio: 'media/liedjes/moet-dat-nou.mp3', answer: 'Moet Dat Nou', artist: 'Robert van Hemert, Donnie' },
+        { audio: 'media/liedjes/end-of-beginning.mp3', answer: 'End of Beginning', artist: 'Djo' },
+        { audio: 'media/liedjes/billie-jean.mp3', answer: 'Billie Jean', artist: 'Michael Jackson' },
       ],
     },
     {
@@ -85,11 +91,9 @@ window.QUIZ = {
       name: 'Joost verlaat de Randstad',
       intro: 'Dubbel of niets: zet 1, 2 of 3 punten in. Fout is inzet kwijt!',
       questions: [
-        { question: 'TESTVRAAG inzet 1: wat is het goede antwoord?', answer: 'Testantwoord een' },
         {
-          question: 'TESTVRAAG inzet 2: welke letter?',
-          options: ['Alfa', 'Bravo', 'Charlie'],
-          answer: 'Charlie',
+          question: "hoeveel katten foto's heeft joost van rietje genomen sinds haar komst?",
+          answer: '[antwoord nog invullen]',
         },
       ],
     },
