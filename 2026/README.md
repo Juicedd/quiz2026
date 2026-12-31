@@ -15,7 +15,8 @@ Open `index.html` in Chrome or Edge and press **F11** for full screen. Everythin
 On the team screen, `Enter` goes to the next name field.
 
 **Geo answers:** the first team is already selected. Click the map once per team, in order.
-Click a team name to redo its pin. Then press space. Closest gets 3, then 2, then 1, automatically.
+Click a team name to redo its pin, and click it once more to remove the pin. A team with
+no guess: click the next team's name. Then press space. Closest gets 3, then 2, then 1, automatically.
 
 **All other points** you enter yourself with `S`:
 
@@ -25,6 +26,9 @@ Click a team name to redo its pin. Then press space. Closest gets 3, then 2, the
 | Pixel | the value shown when the team wrote its answer down (3, 3, 2, 2, 1) |
 | Songs | 1 for the title, 1 for the artist |
 | Finale | add the bet (1 to 3) if right, **subtract** it if wrong |
+
+**Midnight:** if the page is open at 00:00, a "Gelukkig Nieuwjaar" banner appears for 12
+seconds. To switch that off, set `midnight` in `quiz-data.js` to a date in the past.
 
 ## Before the real quiz
 
