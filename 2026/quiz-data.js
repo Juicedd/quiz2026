@@ -3,6 +3,7 @@
 window.QUIZ = {
   title: 'Oudjaarsquiz 2026',
   teams: 5, // aantal lege teamvelden bij de start
+  midnight: '2027-01-01T00:00:00', // aftellen op het titelscherm
   points: { pixel: [3, 3, 2, 2, 1] }, // punten bij stap 0, 1, 2, 3, 4 en hoger
 
   // Lopende tekst onderaan de tekstronde. Zet hier geen antwoorden in.
