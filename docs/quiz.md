@@ -34,7 +34,7 @@ vraag: Wie won de WK-finale, en wie scoorde?
 antwoord: Spanje, 1-0 tegen Argentinië, door Ferran Torres
 
 ### 7
-vraag: Wie vertelde Taylor Swift en Travis Kelce op hun bruilkoft om elke dag een kusje te geven?
+vraag: Wie vertelde Taylor Swift en Travis Kelce op hun bruiloft om elke dag een kusje te geven?
 opties: A) Ed Sheeran, B) Ryan Reynolds, C) Adam Sandler, D) Jason Kelce
 antwoord: C) Adam Sandler
 bron: https://www.npr.org/2026/07/03/nx-s1-5877361/taylor-swift-travis-kelce-wedding-msg

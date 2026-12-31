@@ -1,6 +1,6 @@
 // Alle inhoud van de quiz. Uitleg per veld staat in README.md.
-// Gegenereerd uit docs/quiz.md. Rondes 2, 3 en 4 staan daar nog niet ingevuld:
-// die hebben hier nog TESTVRAGEN.
+// Gegenereerd uit docs/quiz.md. Ronde 4 (GeoGuessr) staat daar nog niet ingevuld:
+// die heeft hier nog TESTVRAGEN.
 window.QUIZ = {
   title: 'Oudjaarsquiz 2026',
   teams: 5, // aantal lege teamvelden bij de start
@@ -26,17 +26,53 @@ window.QUIZ = {
           options: ['faaah', 'koeltekaart', 'sloopmelk', 'hittekracht'],
           answer: 'koeltekaart',
         },
+        { question: 'Hoe vaak won TeamNL goud op de Winterspelen?', answer: '10 keer' },
+        { question: 'Hoe oud was Rob Jetten toen hij premier werd?', answer: '38' },
+        { question: 'Wat was op Spotify het meest gestreamde nummer van Nederland?', answer: 'Bruno Mars, I Just Might' },
+        {
+          question: 'Hoeveel vijfde dinsdagen van de maand telde 2026?',
+          options: ['3', '4', '5', '6'],
+          answer: '4',
+          note: '31 maart, 30 juni, 29 september, 29 december',
+        },
+        { question: 'Wie won de WK-finale, en wie scoorde?', answer: 'Spanje, 1-0 tegen Argentinië, door Ferran Torres' },
+        {
+          question: 'Wie vertelde Taylor Swift en Travis Kelce op hun bruiloft om elke dag een kusje te geven?',
+          options: ['Ed Sheeran', 'Ryan Reynolds', 'Adam Sandler', 'Jason Kelce'],
+          answer: 'Adam Sandler',
+        },
+        {
+          question: 'De Ig Nobelprijs voor natuurkunde ging naar een opvallend ontwerp. Wat was het?',
+          options: ['een urinoir dat niet spettert', 'een kaas die niet stinkt', 'een paraplu die niet omklapt'],
+          answer: 'een urinoir dat niet spettert',
+        },
+        {
+          question: 'Zet deze Thuisbezorgd-gerechten van meest naar minst besteld.',
+          options: ['kapsalon döner', 'pizza salami', 'pizza margherita', 'cheeseburger'],
+          answer: 'C, D, A, B',
+        },
+        {
+          question: 'Zet op volgorde van vroeg naar laat.',
+          options: ['GTA VI komt uit', 'PSV wordt kampioen', 'de zonsverduistering', 'Taylor Swift trouwt'],
+          answer: 'B, D, C, A',
+        },
         // Reserve: haal de // weg om deze vraag mee te spelen.
         // { question: 'Welk land won het Songfestival?', answer: 'Bulgarije' },
       ],
     },
     {
-      type: 'quote',
-      name: 'Wie zei het?',
-      intro: 'Wie deed deze uitspraak?',
+      type: 'text',
+      name: 'In welke maand?',
+      intro: 'Schrijf de maand op',
       questions: [
-        { quote: 'Dit is de eerste testquote, lang genoeg om over twee regels te lopen.', answer: 'Testpersoon Een' },
-        { quote: 'En dit is testquote nummer twee.', answer: 'Testpersoon Twee' },
+        { question: 'In welke maand vertrok Artemis II naar de maan?', answer: 'april' },
+        { question: 'In welke maand trouwde Taylor Swift?', answer: 'juli' },
+        { question: 'In welke maand werd Robert Pattinson de nieuwe James Bond?', answer: 'november' },
+        { question: 'In welke maand won Bulgarije het Songfestival?', answer: 'mei' },
+        { question: 'In welke maand werd Rob Jetten beëdigd als premier?', answer: 'februari' },
+        { question: 'In welke maand waren de gemeenteraadsverkiezingen?', answer: 'maart' },
+        { question: 'In welke maand zegende de paus de Jezustoren in Barcelona?', answer: 'juni' },
+        { question: 'In welke maand verhuisde het station van Vught 136 meter?', answer: 'oktober' },
       ],
     },
     {
@@ -44,8 +80,17 @@ window.QUIZ = {
       name: 'Pixelreveal',
       intro: 'Hoe eerder je het ziet, hoe meer punten. Noteer de punten bij je antwoord.',
       questions: [
-        { image: 'media/test-pixel-1.jpg', answer: 'Een eend' },
-        { image: 'media/test-pixel-2.jpg', answer: 'Een fiets' },
+        { image: 'media/fotos/punch.png', answer: 'Punch' },
+        { image: 'media/fotos/pattinson.png', answer: 'Robert Pattinson' },
+        { image: 'media/fotos/vondeltoren.png', answer: 'De brand in de Vondelkerk' },
+        { image: 'media/fotos/maduro.png', answer: 'Maduro' },
+        { image: 'media/fotos/kusama.png', answer: 'Kusama' },
+        { image: 'media/fotos/overbeek.png', answer: 'Overbeek' },
+        { image: 'media/fotos/extreemrechts.png', answer: 'Extreemrechtse demonstratie' },
+        { image: 'media/fotos/paulien.png', answer: 'Paulien' },
+        { image: 'media/fotos/munitiefabriek.png', answer: 'Servische munitiefabriek' },
+        { image: 'media/fotos/hormuz.png', answer: 'De Straat van Hormuz' },
+        { image: 'media/fotos/zonsverduistering.png', answer: 'De zonsverduistering' },
       ],
     },
     {
