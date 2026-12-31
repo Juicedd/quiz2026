@@ -57,14 +57,14 @@ window.QUIZ = {
       questions: [
         {
           image: 'media/test-geo-1.jpg',
-          map: 'media/nederland.jpg',
-          bounds: [1.8, 50.6, 9.2, 53.8], // west, zuid, oost, noord
+          map: 'media/nederland.png',
+          bounds: [3.0, 50.7, 7.4, 53.7], // west, zuid, oost, noord
           location: [52.3731, 4.8926], // breedtegraad, lengtegraad
           answer: 'TEST: Amsterdam',
         },
         {
           image: 'media/test-geo-2.jpg',
-          map: 'media/wereld.jpg',
+          map: 'media/wereld.png',
           bounds: [-180, -90, 180, 90],
           location: [48.8584, 2.2945],
           answer: 'TEST: Parijs',

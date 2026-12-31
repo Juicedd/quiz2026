@@ -44,14 +44,14 @@ Press `S` and choose **Nieuw spel**. This clears test scores and revealed answer
 // text (open: leave out options. image is optional)
 { question: '...', options: ['een', 'twee', 'drie', 'vier'], answer: 'twee', image: 'media/foto.jpg' }
 
-// quote
-{ quote: '...', answer: 'Naam' }
+// quote (options are optional)
+{ quote: '...', options: ['...', '...'], answer: 'Naam' }
 
 // pixel
 { image: 'media/foto.jpg', answer: '...' }
 
 // geo
-{ image: 'media/foto.jpg', map: 'media/nederland.jpg', bounds: [1.8, 50.6, 9.2, 53.8],
+{ image: 'media/foto.jpg', map: 'media/nederland.png', bounds: [3.0, 50.7, 7.4, 53.7],
   location: [52.3731, 4.8926], answer: 'Amsterdam' }
 
 // audio
@@ -61,12 +61,16 @@ Press `S` and choose **Nieuw spel**. This clears test scores and revealed answer
 { question: '...', answer: '...' }
 ```
 
+Every question can also have `note: '...'`, shown under the answer at the reveal (the
+`toelichting` lines). For "put in order" questions, give `options` and an answer like
+`'C, D, A, B'`.
+
 Two maps are ready to use:
 
 | `map` | `bounds` (west, south, east, north) |
 | --- | --- |
-| `media/nederland.jpg` | `[1.8, 50.6, 9.2, 53.8]` |
-| `media/wereld.jpg` | `[-180, -90, 180, 90]` |
+| `media/nederland.png` (or `.jpg`) | `[3.0, 50.7, 7.4, 53.7]` |
+| `media/wereld.png` (or `.jpg`) | `[-180, -90, 180, 90]` |
 
 `location` is latitude, then longitude. In Google Maps, right-click a spot and click the
 coordinates to copy them in that order.

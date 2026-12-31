@@ -51,6 +51,7 @@ h2 { font-size: 74px; color: var(--accent); text-shadow: 0 0 12px var(--accent),
 .option.wrong { opacity: .3; transform: scale(.93); box-shadow: none; }
 .answer { font-weight: 700; font-size: calc(46px * var(--k, 1)); padding: 18px 44px; border-radius: 16px; max-width: 1100px; overflow-wrap: anywhere; }
 .answer small { display: block; font-size: .65em; }
+.explain { font-size: calc(26px * var(--k, 1)); font-style: italic; max-width: 1040px; overflow-wrap: anywhere; }
 
 .quote { font-weight: 700; font-size: calc(52px * var(--k, 1)); max-width: 1080px; overflow-wrap: anywhere; }
 .quote::before { content: '“'; color: var(--accent); }
@@ -209,7 +210,10 @@ const roundOf = s => quiz.rounds[s.r];
 const questionOf = s => roundOf(s).questions[s.q];
 const pixelTable = () => quiz.points?.pixel || [3, 3, 2, 2, 1];
 const PIXEL_WIDTHS = [12, 18, 28, 44, 72, 0]; // blocks across; 0 = sharp
-const plain = v => String(v ?? '').replace(/^\s*[A-H]\)\s*/i, '').trim().toLowerCase();
+const unlettered = v => String(v ?? '').replace(/^\s*[A-H]\)\s*/i, ''); // "B) twee" -> "twee"
+const plain = v => unlettered(v).trim().toLowerCase();
+const isChoice = q => !!q.options?.some(o => plain(o) === plain(q.answer));
+const explain = (q, revealed) => revealed && q.note ? `<div class="explain">${esc(q.note)}</div>` : '';
 
 /* ---------- rendering ---------- */
 
@@ -218,15 +222,15 @@ const picture = (src, cls = '') => `<div class="pic ${cls}"><img src="${esc(src)
 function options(q, revealed) {
   if (!q.options) return '';
   return `<div class="options">${q.options.map((o, i) => {
-    const cls = !revealed ? '' : plain(o) === plain(q.answer) ? 'correct' : 'wrong';
-    return `<div class="option ${cls}"><b>${LETTERS[i]}</b><span>${esc(o.replace(/^\s*[A-H]\)\s*/i, ''))}</span></div>`;
+    const cls = !revealed || !isChoice(q) ? '' : // ordering answers keep every option readable
+      plain(o) === plain(q.answer) ? 'correct' : 'wrong';
+    return `<div class="option ${cls}"><b>${LETTERS[i]}</b><span>${esc(unlettered(o))}</span></div>`;
   }).join('')}</div>`;
 }
 
 // A typed answer for open questions, or for options that match none of the choices.
 function writtenAnswer(q, revealed) {
-  const matches = q.options?.some(o => plain(o) === plain(q.answer));
-  return revealed && !matches ? `<div class="answer">${esc(q.answer)}</div>` : '';
+  return revealed && !isChoice(q) ? `<div class="answer">${esc(q.answer)}</div>` : '';
 }
 
 const header = (s, label) => `<div class="kicker">${esc(label || roundOf(s).name)} · vraag ${s.q + 1} van ${roundOf(s).questions.length}</div>`;
@@ -286,14 +290,14 @@ function questionView(s, answering) {
 
   switch (round.type) {
     case 'text':
-      return wrap(`<div class="question">${esc(q.question)}</div>${q.image ? picture(q.image) : ''}${options(q, revealed)}${writtenAnswer(q, revealed)}`);
+      return wrap(`<div class="question">${esc(q.question)}</div>${q.image ? picture(q.image) : ''}${options(q, revealed)}${writtenAnswer(q, revealed)}${explain(q, revealed)}`);
     case 'quote':
-      return wrap(`<div class="quote">${esc(q.quote)}</div>${revealed ? `<div class="answer card">${esc(q.answer)}</div>` : '<div class="kicker">Wie zei dit?</div>'}`);
+      return wrap(`<div class="quote">${esc(q.quote)}</div>${options(q, revealed)}${revealed ? `<div class="answer card">${esc(unlettered(q.answer))}</div>` : '<div class="kicker">Wie zei dit?</div>'}${explain(q, revealed)}`);
     case 'pixel': {
       const step = ui(key).step || 0;
       const table = pixelTable(), worth = Logic.pixelPoints(step, table), max = Math.max(...table);
       const meter = answering ? '' : `<div class="meter">Nu te verdienen: ${worth} ${worth === 1 ? 'punt' : 'punten'} ${Array.from({ length: max }, (_, i) => `<i class="${i < worth ? '' : 'off'}"></i>`).join('')}</div>`;
-      return wrap(`${q.question ? `<div class="sub">${esc(q.question)}</div>` : ''}<div class="pic"><canvas id="pixel"></canvas></div>${revealed ? `<div class="answer">${esc(q.answer)}</div>` : meter}`);
+      return wrap(`${q.question ? `<div class="sub">${esc(q.question)}</div>` : ''}<div class="pic"><canvas id="pixel"></canvas></div>${revealed ? `<div class="answer">${esc(q.answer)}</div>${explain(q, revealed)}` : meter}`);
     }
     case 'geo':
       if (!answering) return wrap(`<div class="question">${esc(q.question || 'Waar is dit?')}</div>${picture(q.image)}`);
@@ -301,10 +305,10 @@ function questionView(s, answering) {
     case 'audio':
       return wrap(`${soundBox()}${revealed
         ? `<div class="answer">${esc(q.answer)}${q.artist ? `<small>${esc(q.artist)}</small>` : ''}</div>`
-        : `<div class="sub">${esc(q.question || 'Welk nummer is dit?')}</div>`}<button data-act="audio">▶ / ❚❚</button>`);
+        : `<div class="sub">${esc(q.question || 'Welk nummer is dit?')}</div>`}${explain(q, revealed)}<button data-act="audio">▶ / ❚❚</button>`);
     case 'wager':
       if (!answering && !ui(key).shown) return wrap(`<h1 class="stamp">Zet in!</h1><div class="sub">Schrijf nu je inzet op: <b>1, 2 of 3 punten</b>.<br>Daarna zie je pas de vraag.</div>`);
-      return wrap(`<div class="question">${esc(q.question)}</div>${q.image ? picture(q.image) : ''}${options(q, revealed)}${writtenAnswer(q, revealed)}`);
+      return wrap(`<div class="question">${esc(q.question)}</div>${q.image ? picture(q.image) : ''}${options(q, revealed)}${writtenAnswer(q, revealed)}${explain(q, revealed)}`);
     default:
       return wrap(`<div class="missing">Onbekend rondetype: ${esc(round.type)}</div>`);
   }
@@ -332,7 +336,7 @@ function geoView(s, head, revealed) {
   const target = Logic.positionOnMap(q.location, q.bounds);
   const selected = state.teams.find(t => t.id === geo.selected);
   return {
-    html: `${head}<div class="sub" style="font-size:24px">${revealed ? `<b style="color:var(--green)">${esc(q.answer)}</b>` : selected ? `Klik de gok van <b>${esc(teamName(selected))}</b>` : 'Spatie = onthul de plek'}</div>
+    html: `${head}<div class="sub" style="font-size:24px">${revealed ? `<b style="color:var(--green)">${esc(q.answer)}</b>${q.note ? ' · ' + esc(q.note) : ''}` : selected ? `Klik de gok van <b>${esc(teamName(selected))}</b>` : 'Spatie = onthul de plek'}</div>
       <div class="geo"><div class="mapbox"><div class="map" data-to="${target.x},${target.y}">
         <img src="${esc(q.map)}" alt="" data-src="${esc(q.map)}">${rays.join('')}${pins.join('')}
         ${revealed ? `<div class="target" style="left:${target.x * 100}%;top:${target.y * 100}%">★</div>` : ''}
